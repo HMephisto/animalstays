@@ -1,0 +1,7 @@
+// Bootstrap 5.3 uses Sass imports. Overrides precede Bootstrap; custom rules follow.
+@import "tokens";
+@import "bootstrap-overrides";
+@import "bootstrap/scss/bootstrap";
+@import "typography";
+@import "components";
+@import "patterns";

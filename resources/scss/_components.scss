@@ -1,0 +1,123 @@
+:root {
+    --as-ghost-white: #{$as-ghost-white};
+    --as-antique-white: #{$as-antique-white};
+    --as-peach-fuzz: #{$as-peach-fuzz};
+    --as-periwinkle: #{$as-periwinkle};
+    --as-soft-periwinkle: #{$as-soft-periwinkle};
+    --as-surface: #{$as-surface};
+    --as-surface-warm: #{$as-antique-white};
+    --as-surface-accent: #{$as-peach-fuzz};
+    --as-border: #{$as-border};
+    --as-control-border: #{$as-control-border};
+    --as-selected-bg: #{$as-selected-bg};
+    --as-selected-border: #{$as-link};
+    --as-action-hover: #{$as-action-hover};
+    --as-action-pressed: #{$as-action-pressed};
+    --as-danger-hover-bg: #{$as-danger-hover};
+    --as-danger-pressed-bg: #{$as-danger-pressed};
+    --as-on-primary: #{$as-ink};
+    --as-text-inverse: #{$as-surface};
+    --as-font-body: #{$as-font-body};
+    --as-font-display: #{$as-font-display};
+    --as-radius-sm: #{$as-radius-sm};
+    --as-radius-control: #{$as-radius-control};
+    --as-radius-card: #{$as-radius-card};
+    --as-radius-pill: #{$as-radius-pill};
+    --as-size-control-sm: #{$as-control-sm};
+    --as-size-control-md: #{$as-control-md};
+    --as-size-control-lg: #{$as-control-lg};
+    --as-size-avatar: #{$as-avatar-size};
+    --as-stroke-default: #{$as-stroke};
+    --as-stroke-focus: #{$as-stroke-focus};
+    --as-focus-ring-color: #{$as-link};
+    --as-opacity-disabled: 65;
+    --as-shadow-focus: #{$as-shadow-focus};
+    --as-shadow-floating: #{$as-shadow-floating};
+    @each $key, $value in $as-spaces { --as-space-#{$key}: #{$value}; }
+}
+// Keep bg-antique/bg-peach and expose the other palette colors.
+// Pastel text utilities are for decorative lettering with suitable contrast.
+@each $name, $color in ("ghost-white": $as-ghost-white, "antique": $as-antique-white,
+    "peach": $as-peach-fuzz, "periwinkle": $as-periwinkle,
+    "soft-periwinkle": $as-soft-periwinkle, "surface": $as-surface,
+    "selected": $as-selected-bg) {
+    .bg-#{$name} { background-color: $color !important; }
+    .text-#{$name} { color: $color !important; }
+}
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: as-space(2);
+    min-height: $as-control-md;
+    line-height: 1.5rem;
+    &.btn-sm { min-height: $as-control-sm; line-height: 1.25rem; }
+    &.btn-lg { min-height: $as-control-lg; line-height: 1.5rem; }
+    &:focus-visible { outline: $as-stroke-focus solid $as-link; outline-offset: 2px; }
+    // Styling only: use disabled on submitting buttons to block repeat requests.
+    &[aria-busy="true"] { cursor: progress; }
+}
+.btn-primary {
+    @include button-variant($as-soft-periwinkle, $as-soft-periwinkle, $as-ink,
+        $as-action-hover, $as-action-hover, $as-ink,
+        $as-action-pressed, $as-action-pressed, $as-surface,
+        $as-disabled-bg, $as-disabled-bg, $as-muted);
+}
+// Figma's secondary action is outlined rather than filled periwinkle.
+.btn-secondary, .btn-outline-primary {
+    @include button-variant($as-surface, $as-link, $as-link,
+        $as-selected-bg, $as-link, $as-link,
+        $as-action-pressed, $as-link, $as-surface,
+        $as-disabled-bg, $as-border, $as-muted);
+}
+.btn-danger {
+    @include button-variant($danger, $danger, $as-surface,
+        $as-danger-hover, $as-danger-hover, $as-surface,
+        $as-danger-pressed, $as-danger-pressed, $as-surface,
+        $as-disabled-bg, $as-disabled-bg, $as-muted);
+}
+.btn-primary, .btn-secondary, .btn-outline-primary, .btn-danger {
+    --bs-btn-focus-shadow-rgb: 96, 71, 184;
+}
+.form-control, .form-select {
+    min-height: $as-control-md;
+    &:disabled { color: $as-muted; }
+}
+textarea.form-control { min-height: 6rem; }
+.form-check {
+    min-height: $as-control-md;
+    display: flex;
+    align-items: center;
+    gap: as-space(2);
+    .form-check-input { flex-shrink: 0; margin-top: 0; }
+}
+.form-switch .form-check-input { height: 1.5rem; }
+.badge { line-height: 1.125rem; }
+// Usage: class="badge as-status-confirmed". Always include the status text.
+@each $status, $tone in ("pending": "warning", "confirmed": "success",
+    "available": "success", "in-house": "info", "cancelled": "danger",
+    "completed": "neutral", "unavailable": "neutral") {
+    .as-status-#{$status} {
+        color: as-status($tone, "text");
+        background-color: as-status($tone, "bg");
+    }
+}
+.alert-heading { font: 700 1rem/1.5rem $as-font-body; margin-bottom: as-space(1); }
+.alert > :last-child { margin-bottom: 0; }
+// Opt in with class="nav as-nav"; leave Bootstrap tabs untouched.
+.as-nav {
+    .nav-link {
+        display: flex;
+        align-items: center;
+        min-height: $as-control-md;
+        border-radius: $as-radius-control;
+        padding: as-space(2) as-space(3);
+        color: $as-ink;
+        &:hover { background-color: $as-antique-white; }
+        &:focus-visible { outline: $as-stroke-focus solid $as-link; outline-offset: 2px; }
+        &.active, &[aria-current="page"] { color: $as-link; background-color: $as-selected-bg; }
+        &.disabled, &[aria-disabled="true"] { color: $as-muted; background: transparent; pointer-events: none; }
+    }
+}
+.modal-title { font-family: $as-font-body; font-size: 1.5rem; font-weight: 700; line-height: 2rem; }
+.modal-content { box-shadow: $as-shadow-floating; }

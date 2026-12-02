@@ -1,0 +1,35 @@
+@use "sass:list";
+
+// h1/h2 use Gloock. h3–h6 remain Nunito Sans for supporting UI.
+@each $level in ("h1", "h2", "h3", "h4", "h5", "h6") {
+    #{$level}, .#{$level} {
+        @each $name, $values in $as-type-scale {
+            @if $name == $level {
+                font-size: list.nth($values, 1);
+                line-height: list.nth($values, 2);
+                font-weight: list.nth($values, 3);
+            }
+        }
+        @if $level == "h1" or $level == "h2" { font-family: $as-font-display; }
+    }
+}
+// Classes include as-display, as-body-lg, as-body-sm, as-label, as-caption.
+@each $name, $values in $as-type-scale {
+    .as-#{$name} {
+        font-size: list.nth($values, 1);
+        line-height: list.nth($values, 2);
+        font-weight: list.nth($values, 3);
+        @if $name == "display" or $name == "h1" or $name == "h2" {
+            font-family: $as-font-display;
+        } @else { font-family: $as-font-body; }
+    }
+}
+.font-display { font-family: $as-font-display; font-weight: 400; }
+.font-body { font-family: $as-font-body; }
+.lead { font-size: 1.125rem; line-height: 1.75rem; font-weight: 400; }
+.small, small, .form-text, .invalid-feedback, .valid-feedback {
+    font-size: .875rem;
+    line-height: 1.25rem;
+}
+// Preserve heading semantics while using practical admin typography.
+.as-admin-heading { font-family: $as-font-body; font-weight: 700; }

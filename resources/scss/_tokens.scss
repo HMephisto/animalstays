@@ -1,0 +1,67 @@
+@use "sass:map";
+
+// Source: AnimalStays Figma / Foundations, Components, and Product patterns.
+// Values only; Bootstrap mappings live in bootstrap-overrides.
+$as-ghost-white: #f8f7ff;
+$as-antique-white: #ffeedd;
+$as-peach-fuzz: #ffd8be;
+$as-periwinkle: #b8b8ff;
+$as-soft-periwinkle: #9381ff;
+$as-ink: #28243d;
+$as-muted: #625d73;
+$as-link: #6047b8;
+$as-surface: #fff;
+$as-border: #dedce8;
+$as-control-border: #837c95;
+$as-disabled-bg: #eceaf2;
+$as-selected-bg: #ece8ff;
+$as-action-hover: $as-periwinkle;
+$as-action-pressed: #7360d0;
+$as-danger-hover: #952c3c;
+$as-danger-pressed: #7e2533;
+$as-status-tones: (
+    "success": ("text": #246347, "bg": #e5f4ec),
+    "warning": ("text": #80530c, "bg": #fff1d6),
+    "danger": ("text": #b03446, "bg": #fce9ed),
+    "info": ("text": #315f91, "bg": #e9f1fb),
+    "neutral": ("text": $as-muted, "bg": $as-disabled-bg)
+);
+$as-font-body: "Nunito Sans", sans-serif;
+$as-font-display: "Gloock", serif;
+// Font size / line height / weight, relative to the user's root font size.
+$as-type-scale: (
+    "display": (3rem, 3.625rem, 400),
+    "h1": (2.5rem, 3rem, 400),
+    "h2": (2rem, 2.5rem, 400),
+    "h3": (1.75rem, 2.25rem, 700),
+    "h4": (1.5rem, 2rem, 700),
+    "h5": (1.25rem, 1.75rem, 700),
+    "h6": (1rem, 1.5rem, 700),
+    "body-lg": (1.125rem, 1.75rem, 400),
+    "body": (1rem, 1.5rem, 400),
+    "body-sm": (.875rem, 1.25rem, 400),
+    "label": (1rem, 1.5rem, 700),
+    "label-sm": (.875rem, 1.25rem, 700),
+    "caption": (.75rem, 1.125rem, 600)
+);
+// Preserve Bootstrap's 0–5 scale; extensions use pixel names.
+$as-spaces: (0: 0, 1: .25rem, 2: .5rem, 3: 1rem, 4: 1.5rem, 5: 3rem,
+    12: .75rem, 32: 2rem, 40: 2.5rem, 64: 4rem);
+$as-radius-sm: .25rem;
+$as-radius-control: .5rem;
+$as-radius-card: 1rem;
+$as-radius-pill: 999px;
+$as-control-sm: 2rem;
+$as-control-md: 2.75rem;
+$as-control-lg: 3.25rem;
+$as-avatar-size: 3rem;
+$as-stroke: 1px;
+$as-stroke-focus: 2px;
+$as-disabled-opacity: .65;
+$as-shadow-focus: 0 0 0 3px rgba($as-link, .25);
+$as-shadow-floating: 0 12px 28px rgba($as-ink, .14);
+
+@function as-space($key) { @return map.get($as-spaces, $key); }
+@function as-status($tone, $property) {
+    @return map.get(map.get($as-status-tones, $tone), $property);
+}
