@@ -1,0 +1,159 @@
+// Layout panel admin (resources/views/layouts/admin.blade.php)
+.admin-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+// Sidebar: offcanvas di layar kecil, menetap di layar lg ke atas
+.admin-sidebar {
+    --bs-offcanvas-width: 16rem;
+    background-color: $as-surface;
+}
+@include media-breakpoint-up(lg) {
+    .admin-sidebar.offcanvas-lg {
+        // !important diperlukan karena .offcanvas-lg Bootstrap memaksa background transparan
+        background-color: $as-surface !important;
+        flex: 0 0 16rem;
+        width: 16rem;
+        position: sticky;
+        top: 0;
+        align-self: flex-start;
+        height: 100vh;
+        padding: as-space(4) as-space(3);
+        border-right: $as-stroke solid $as-border;
+    }
+}
+.admin-brand {
+    display: block;
+    font-family: $as-font-display;
+    font-size: 1.5rem;
+    line-height: 2rem;
+    color: $as-ink;
+    text-decoration: none;
+}
+
+.admin-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+.admin-header {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    display: flex;
+    align-items: center;
+    gap: as-space(3);
+    padding: as-space(3) as-space(4);
+    background-color: $as-surface;
+    border-bottom: $as-stroke solid $as-border;
+}
+.admin-content {
+    padding: as-space(4);
+}
+@include media-breakpoint-up(lg) {
+    .admin-content { padding: as-space(32) as-space(40); }
+}
+
+// Kartu dan angka ringkasan dashboard
+.admin-card,
+.admin-stat {
+    border: $as-stroke solid $as-border;
+    border-radius: $as-radius-card;
+    background-color: $as-surface;
+}
+.admin-card .card-header {
+    background: transparent;
+    border-bottom: $as-stroke solid $as-border;
+    padding: as-space(3) as-space(4);
+}
+.admin-stat__label {
+    color: $as-muted;
+    font-size: .875rem;
+    line-height: 1.25rem;
+    font-weight: 700;
+}
+.admin-stat__value {
+    font: 400 2.5rem/3rem $as-font-display;
+    color: $as-ink;
+    small {
+        font: 600 1rem/1.5rem $as-font-body;
+        color: $as-muted;
+    }
+}
+.admin-stat__hint {
+    color: $as-muted;
+    font-size: .75rem;
+    line-height: 1.125rem;
+}
+
+// Foto kamar di tabel dan form
+.admin-thumb {
+    width: 4.5rem;
+    height: 3.5rem;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: $as-radius-control;
+}
+.admin-thumb--kosong {
+    display: inline-block;
+    background-color: $as-peach-fuzz;
+}
+.admin-photo-preview {
+    display: block;
+    width: 100%;
+    max-height: 14rem;
+    object-fit: cover;
+    border-radius: $as-radius-control;
+    border: $as-stroke solid $as-border;
+}
+
+// Filter status di atas tabel booking
+.admin-filter {
+    min-width: 12rem;
+}
+
+// Kotak total booking (desain: kotak peach)
+.admin-total {
+    background-color: $as-peach-fuzz;
+    border-radius: $as-radius-control;
+    padding: as-space(3);
+    color: $as-ink;
+}
+.admin-total__nilai {
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 700;
+}
+
+// Pilihan status berupa kotak bergaris yang bisa dipilih (radio)
+.admin-status-option {
+    display: flex;
+    align-items: flex-start;
+    gap: as-space(3);
+    padding: as-space(12) as-space(3);
+    border: $as-stroke solid $as-border;
+    border-radius: $as-radius-control;
+    background-color: $as-surface;
+    cursor: pointer;
+
+    .form-check-input {
+        flex-shrink: 0;
+        margin-top: .25rem;
+    }
+    &:has(input:checked) {
+        background-color: $as-selected-bg;
+        border-color: $as-link;
+        box-shadow: inset 0 0 0 1px $as-link;
+    }
+    &:has(input:focus-visible) {
+        outline: $as-stroke-focus solid $as-link;
+        outline-offset: 2px;
+    }
+    &.is-disabled {
+        cursor: not-allowed;
+        color: $as-muted;
+        background-color: $as-ghost-white;
+    }
+}
