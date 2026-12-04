@@ -157,3 +157,23 @@
         background-color: $as-ghost-white;
     }
 }
+
+// Admin empty states and booking tables.
+.as-empty-state {
+    border: $as-stroke solid $as-border;
+    border-radius: $as-radius-card;
+    background-color: $as-antique-white;
+    padding: as-space(4);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: as-space(3);
+}
+.as-empty-state > * { margin-bottom: 0; }
+.as-bookings-table {
+    font-size: .875rem;
+    line-height: 1.25rem;
+    thead th { background-color: $as-ghost-white; color: $as-muted; }
+    tbody tr { height: 4.5rem; }
+    td, th { white-space: nowrap; }
+}

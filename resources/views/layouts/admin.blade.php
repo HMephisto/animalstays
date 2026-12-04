@@ -72,7 +72,7 @@
                     <div class="as-label-sm">{{ auth()->user()->name }}</div>
                     <div class="as-caption text-body-secondary">Administrator</div>
                 </div>
-                <span class="as-avatar" aria-hidden="true">{{ strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
+                <span class="as-avatar d-inline-flex align-items-center justify-content-center flex-shrink-0 rounded-circle bg-peach text-body-emphasis fw-bold fs-5 overflow-hidden" aria-hidden="true">{{ strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
 
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf

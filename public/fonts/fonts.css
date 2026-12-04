@@ -1,0 +1,15 @@
+@font-face {
+    font-family: "Gloock";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("./gloock-latin.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Nunito Sans";
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url("./nunito-sans-latin.woff2") format("woff2");
+}

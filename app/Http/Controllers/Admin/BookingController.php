@@ -67,19 +67,28 @@ class BookingController extends Controller
             $persen = $booking->persenRefund();
             $jumlah = $booking->jumlahRefund();
 
-            $booking->update([
+            $changed = Booking::whereKey($booking->id)->where('status', $booking->status)->update([
                 'status' => 'cancelled',
                 'refund_persen' => $persen,
                 'jumlah_refund' => $jumlah,
                 'dibatalkan_pada' => now(),
             ]);
 
+            if ($changed !== 1) {
+                return back()->with('error', 'Status booking telah berubah. Muat ulang halaman sebelum mencoba lagi.');
+            }
+
             return redirect()
                 ->route('admin.bookings.show', $booking)
                 ->with('success', "Booking {$booking->kode} dibatalkan. Refund {$persen}% (Rp " . number_format($jumlah, 0, ',', '.') . ').');
         }
 
-        $booking->update(['status' => $baru]);
+        $changed = Booking::whereKey($booking->id)->where('status', $booking->status)
+            ->update(['status' => $baru]);
+
+        if ($changed !== 1) {
+            return back()->with('error', 'Status booking telah berubah. Muat ulang halaman sebelum mencoba lagi.');
+        }
 
         return redirect()
             ->route('admin.bookings.show', $booking)

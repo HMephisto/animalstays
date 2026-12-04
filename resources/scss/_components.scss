@@ -45,10 +45,6 @@
     .text-#{$name} { color: $color !important; }
 }
 .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: as-space(2);
     min-height: $as-control-md;
     line-height: 1.5rem;
     &.btn-sm { min-height: $as-control-sm; line-height: 1.25rem; }
@@ -86,10 +82,6 @@
 textarea.form-control { min-height: 6rem; }
 .form-check {
     min-height: $as-control-md;
-    display: flex;
-    align-items: center;
-    gap: as-space(2);
-    .form-check-input { flex-shrink: 0; margin-top: 0; }
 }
 .form-switch .form-check-input { height: 1.5rem; }
 .badge { line-height: 1.125rem; }
@@ -121,3 +113,22 @@ textarea.form-control { min-height: 6rem; }
 }
 .modal-title { font-family: $as-font-body; font-size: 1.5rem; font-weight: 700; line-height: 2rem; }
 .modal-content { box-shadow: $as-shadow-floating; }
+
+// Bootstrap has no fixed 48px sizing utility; layout is composed in Blade.
+.as-avatar {
+    width: $as-avatar-size;
+    height: $as-avatar-size;
+}
+
+// Customer focus treatment and note formatting not supplied by Bootstrap.
+.as-public-page a:focus-visible {
+    outline: $as-stroke-focus solid $as-link;
+    outline-offset: 4px;
+    border-radius: $as-radius-sm;
+}
+
+// Preserve line breaks in saved notes without rendering user-supplied HTML.
+.as-pre-wrap {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
