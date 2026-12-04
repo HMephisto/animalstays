@@ -177,3 +177,29 @@
     tbody tr { height: 4.5rem; }
     td, th { white-space: nowrap; }
 }
+
+// Avatar and pet card (same values as _patterns.scss, repeated so they always apply)
+.as-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: $as-avatar-size;
+    height: $as-avatar-size;
+    border-radius: $as-radius-pill;
+    background-color: $as-peach-fuzz;
+    color: $as-ink;
+    font: 700 1.25rem/1.75rem $as-font-body;
+    overflow: hidden;
+}
+.as-pet-card {
+    padding: as-space(4);
+    display: flex;
+    flex-direction: column;
+    gap: as-space(3);
+}
+.as-pet-card__profile {
+    display: flex;
+    align-items: center;
+    gap: as-space(3);
+}

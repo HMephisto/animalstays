@@ -5,17 +5,17 @@
 @section('content')
     <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-4">
         <div>
-            <h1 class="h3 as-admin-heading mb-1">Kamar</h1>
-            <p class="text-body-secondary mb-0">{{ $rooms->total() }} tipe kamar</p>
+            <h1 class="h3 as-admin-heading mb-1">Rooms</h1>
+            <p class="text-body-secondary mb-0">{{ $rooms->total() }} room types</p>
         </div>
-        <a href="{{ route('admin.rooms.create') }}" class="btn btn-primary">Tambah kamar</a>
+        <a href="{{ route('admin.rooms.create') }}" class="btn btn-primary">Add Room</a>
     </div>
 
     @if ($rooms->isEmpty())
         <div class="as-empty-state">
-            <h2 class="h5 as-admin-heading">Belum ada kamar</h2>
-            <p class="text-body-secondary">Tambahkan tipe kamar pertama agar pelanggan bisa melakukan booking.</p>
-            <a href="{{ route('admin.rooms.create') }}" class="btn btn-primary">Tambah kamar</a>
+            <h2 class="h5 as-admin-heading">No rooms available</h2>
+            <p class="text-body-secondary">Add the first room type so customers can make bookings.</p>
+            <a href="{{ route('admin.rooms.create') }}" class="btn btn-primary">Add Room</a>
         </div>
     @else
         <section class="card admin-card" aria-label="Daftar kamar">
@@ -23,12 +23,12 @@
                 <table class="table align-middle mb-0 as-bookings-table">
                     <thead>
                         <tr>
-                            <th scope="col">Kamar</th>
-                            <th scope="col">Harga / hari</th>
-                            <th scope="col">Kuota</th>
-                            <th scope="col">Booking aktif</th>
+                            <th scope="col">Room</th>
+                            <th scope="col">Price / Day</th>
+                            <th scope="col">Quota</th>
+                            <th scope="col">Active Bookings</th>
                             <th scope="col">Status</th>
-                            <th scope="col">Aksi</th>
+                            <th scope="col">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -57,12 +57,12 @@
                                 </td>
                                 <td>
                                     <div class="d-flex gap-2">
-                                        <a href="{{ route('admin.rooms.edit', $room) }}" class="btn btn-secondary btn-sm">Ubah</a>
+                                        <a href="{{ route('admin.rooms.edit', $room) }}" class="btn btn-secondary btn-sm">Edit</a>
                                         <form method="POST" action="{{ route('admin.rooms.destroy', $room) }}"
                                               onsubmit="return confirm('Hapus kamar ini? Tindakan ini tidak dapat dibatalkan.')">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+                                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
                                         </form>
                                     </div>
                                 </td>

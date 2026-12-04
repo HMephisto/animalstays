@@ -7,7 +7,7 @@
 
     <div class="mb-4">
         <h1 class="h3 as-admin-heading mb-1">Dashboard</h1>
-        <p class="text-body-secondary mb-0">Ringkasan operasional, {{ now()->translatedFormat('l, d F Y') }}</p>
+        <p class="text-body-secondary mb-0">Operational Summary, {{ now()->translatedFormat('l, d F Y') }}</p>
     </div>
 
     {{-- Kartu ringkasan --}}
@@ -15,36 +15,36 @@
         <div class="col">
             <div class="card admin-stat h-100">
                 <div class="card-body">
-                    <div class="admin-stat__label">Booking hari ini</div>
+                    <div class="admin-stat__label">Today's Check-ins</div>
                     <div class="admin-stat__value">{{ $bookingHariIni->count() }}</div>
-                    <div class="admin-stat__hint">Jadwal check-in hari ini</div>
+                    <div class="admin-stat__hint">Today's check-in schedule</div>
                 </div>
             </div>
         </div>
         <div class="col">
             <div class="card admin-stat h-100">
                 <div class="card-body">
-                    <div class="admin-stat__label">Hewan menginap</div>
+                    <div class="admin-stat__label">Pets Staying</div>
                     <div class="admin-stat__value">{{ $sedangMenginap->count() }}</div>
-                    <div class="admin-stat__hint">Berstatus Check-in</div>
+                    <div class="admin-stat__hint">With Check-in Status</div>
                 </div>
             </div>
         </div>
         <div class="col">
             <div class="card admin-stat h-100">
                 <div class="card-body">
-                    <div class="admin-stat__label">Kamar terisi</div>
-                    <div class="admin-stat__value">{{ $totalTerisi }} <small>/ {{ $totalKuota }} unit</small></div>
-                    <div class="admin-stat__hint">Dari seluruh tipe kamar</div>
+                    <div class="admin-stat__label">Rooms Occupied</div>
+                    <div class="admin-stat__value">{{ $totalTerisi }} <small>/ {{ $totalKuota }} units</small></div>
+                    <div class="admin-stat__hint">From all room types</div>
                 </div>
             </div>
         </div>
         <div class="col">
             <div class="card admin-stat h-100">
                 <div class="card-body">
-                    <div class="admin-stat__label">Menunggu konfirmasi</div>
+                    <div class="admin-stat__label">Waiting for Confirmation</div>
                     <div class="admin-stat__value">{{ $menungguKonfirmasi }}</div>
-                    <div class="admin-stat__hint">Booking berstatus Menunggu</div>
+                    <div class="admin-stat__hint">Bookings with Status : Waiting</div>
                 </div>
             </div>
         </div>
@@ -55,19 +55,19 @@
             {{-- Check-in hari ini --}}
             <section class="card admin-card" aria-labelledby="judul-checkin">
                 <div class="card-header">
-                    <h2 class="h5 as-admin-heading mb-0" id="judul-checkin">Check-in hari ini</h2>
+                    <h2 class="h5 as-admin-heading mb-0" id="judul-checkin">Today's Check-ins</h2>
                 </div>
                 @if ($bookingHariIni->isEmpty())
-                    <div class="card-body text-body-secondary">Tidak ada jadwal check-in hari ini.</div>
+                    <div class="card-body text-body-secondary">No check-in scheduled for today.</div>
                 @else
                     <div class="table-responsive">
                         <table class="table align-middle mb-0 as-bookings-table">
                             <thead>
                                 <tr>
-                                    <th scope="col">Booking</th>
-                                    <th scope="col">Pemilik</th>
-                                    <th scope="col">Hewan</th>
-                                    <th scope="col">Kamar</th>
+                                    <th scope="col">Bookings</th>
+                                    <th scope="col">Owner</th>
+                                    <th scope="col">Pet</th>
+                                    <th scope="col">Room</th>
                                     <th scope="col">Status</th>
                                 </tr>
                             </thead>
@@ -96,18 +96,18 @@
             {{-- Sedang menginap --}}
             <section class="card admin-card" aria-labelledby="judul-menginap">
                 <div class="card-header">
-                    <h2 class="h5 as-admin-heading mb-0" id="judul-menginap">Hewan yang sedang menginap</h2>
+                    <h2 class="h5 as-admin-heading mb-0" id="judul-menginap">Pets Currently Staying</h2>
                 </div>
                 @if ($sedangMenginap->isEmpty())
-                    <div class="card-body text-body-secondary">Belum ada hewan yang sedang menginap.</div>
+                    <div class="card-body text-body-secondary">No pets currently staying.</div>
                 @else
                     <div class="table-responsive">
                         <table class="table align-middle mb-0 as-bookings-table">
                             <thead>
                                 <tr>
-                                    <th scope="col">Hewan</th>
-                                    <th scope="col">Pemilik</th>
-                                    <th scope="col">Kamar</th>
+                                    <th scope="col">Pet</th>
+                                    <th scope="col">Owner</th>
+                                    <th scope="col">Room</th>
                                     <th scope="col">Check-out</th>
                                 </tr>
                             </thead>
@@ -131,7 +131,7 @@
         <div class="col-lg-4">
             <section class="card admin-card h-100" aria-labelledby="judul-okupansi">
                 <div class="card-header">
-                    <h2 class="h5 as-admin-heading mb-0" id="judul-okupansi">Kamar terisi</h2>
+                    <h2 class="h5 as-admin-heading mb-0" id="judul-okupansi">Rooms Occupied</h2>
                 </div>
                 <div class="card-body">
                     @forelse ($kamar as $k)
@@ -147,7 +147,7 @@
                             </div>
                         </div>
                     @empty
-                        <p class="text-body-secondary mb-0">Belum ada data kamar.</p>
+                        <p class="text-body-secondary mb-0">No room data available.</p>
                     @endforelse
                 </div>
             </section>

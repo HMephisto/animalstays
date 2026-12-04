@@ -13,11 +13,11 @@ class Booking extends Model
     use HasFactory;
 
     public const STATUS_LABEL = [
-        'pending'    => 'Menunggu',
-        'confirmed'  => 'Dikonfirmasi',
-        'checked_in' => 'Check-in',
-        'completed'  => 'Selesai',
-        'cancelled'  => 'Dibatalkan',
+        'pending'    => 'Pending',
+        'confirmed'  => 'Confirmed',
+        'checked_in' => 'Checked In',
+        'completed'  => 'Completed',
+        'cancelled'  => 'Cancelled',
     ];
 
     // Class CSS dari tema AnimalStays (resources/scss/_components.scss)

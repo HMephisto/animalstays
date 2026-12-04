@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\RoomController;
 use App\Http\Controllers\Admin\BookingController;
+use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Customer\BookingController as CustomerBookingController;
@@ -80,6 +81,7 @@ Route::middleware(['auth', 'role:admin'])
         Route::resource('bookings', BookingController::class)->only(['index', 'show', 'destroy']);
         Route::patch('bookings/{booking}/status', [BookingController::class, 'updateStatus'])
             ->name('bookings.updateStatus');
+        Route::resource('customers', CustomerController::class)->only(['index', 'show']);
 
 
     });

@@ -20,9 +20,9 @@
     // Menu sidebar. Item tanpa route (belum dibuat) tampil nonaktif, jadi tidak error.
     $menu = [
         ['label' => 'Dashboard', 'route' => 'admin.dashboard',       'active' => 'admin.dashboard'],
-        ['label' => 'Kamar',     'route' => 'admin.rooms.index',     'active' => 'admin.rooms.*'],
-        ['label' => 'Booking',   'route' => 'admin.bookings.index',  'active' => 'admin.bookings.*'],
-        ['label' => 'Pelanggan', 'route' => 'admin.customers.index', 'active' => 'admin.customers.*'],
+        ['label' => 'Rooms',     'route' => 'admin.rooms.index',     'active' => 'admin.rooms.*'],
+        ['label' => 'Bookings',   'route' => 'admin.bookings.index',  'active' => 'admin.bookings.*'],
+        ['label' => 'Customers', 'route' => 'admin.customers.index', 'active' => 'admin.customers.*'],
     ];
 @endphp
 
@@ -38,7 +38,7 @@
 
         <div class="offcanvas-body flex-column">
             <a href="{{ route('admin.dashboard') }}" class="admin-brand d-none d-lg-block">AnimalStays</a>
-            <span class="as-caption text-body-secondary d-none d-lg-block mb-3">PANEL ADMIN</span>
+            <span class="as-caption text-body-secondary d-none d-lg-block mb-3">ADMIN PANEL</span>
 
             <nav aria-label="Menu admin">
                 <ul class="nav as-nav flex-column gap-1">
@@ -76,7 +76,7 @@
 
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button type="submit" class="btn btn-secondary btn-sm">Keluar</button>
+                    <button type="submit" class="btn btn-secondary btn-sm">Logout</button>
                 </form>
             </div>
         </header>

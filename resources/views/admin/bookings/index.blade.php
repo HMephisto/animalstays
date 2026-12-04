@@ -4,34 +4,34 @@
 
 @section('content')
     <div class="mb-4">
-        <h1 class="h3 as-admin-heading mb-1">Booking</h1>
-        <p class="text-body-secondary mb-0">Pantau semua booking dan kelola statusnya.</p>
+        <h1 class="h3 as-admin-heading mb-1">Bookings</h1>
+        <p class="text-body-secondary mb-0">Monitor all bookings and manage their statuses.</p>
     </div>
 
     <section class="card admin-card" aria-label="Daftar booking">
         <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-3">
             <span class="as-body-sm text-body-secondary">
-                {{ $bookings->total() }} booking · {{ $status ? $daftarStatus[$status] : 'Semua status' }}
+                {{ $bookings->total() }} booking · {{ $status ? $daftarStatus[$status] : 'All statuses' }}
             </span>
 
             <form method="GET" action="{{ route('admin.bookings.index') }}" class="admin-filter">
                 <label for="status" class="visually-hidden">Filter status</label>
                 <select id="status" name="status" class="form-select" onchange="this.form.submit()">
-                    <option value="">Semua status</option>
+                    <option value="">All statuses</option>
                     @foreach ($daftarStatus as $nilai => $label)
                         <option value="{{ $nilai }}" @selected($status === $nilai)>{{ $label }}</option>
                     @endforeach
                 </select>
-                <noscript><button type="submit" class="btn btn-secondary btn-sm mt-2">Terapkan</button></noscript>
+                <noscript><button type="submit" class="btn btn-secondary btn-sm mt-2">Apply</button></noscript>
             </form>
         </div>
 
         @if ($bookings->isEmpty())
             <div class="card-body">
                 <div class="as-empty-state">
-                    <h2 class="h5 as-admin-heading">Tidak ada booking</h2>
+                    <h2 class="h5 as-admin-heading">No bookings found</h2>
                     <p class="text-body-secondary">
-                        {{ $status ? 'Belum ada booking dengan status ini.' : 'Booking dari pelanggan akan muncul di sini.' }}
+                        {{ $status ? 'There are no bookings with this status.' : 'Bookings from customers will appear here.' }}
                     </p>
                     @if ($status)
                         <a href="{{ route('admin.bookings.index') }}" class="btn btn-secondary">Tampilkan semua</a>
@@ -44,13 +44,13 @@
                     <thead>
                         <tr>
                             <th scope="col">Booking</th>
-                            <th scope="col">Pemilik</th>
-                            <th scope="col">Hewan</th>
-                            <th scope="col">Kamar</th>
-                            <th scope="col">Tanggal menginap</th>
+                            <th scope="col">Owner</th>
+                            <th scope="col">Pet</th>
+                            <th scope="col">Room</th>
+                            <th scope="col">Check-in Date</th>
                             <th scope="col">Total</th>
                             <th scope="col">Status</th>
-                            <th scope="col">Aksi</th>
+                            <th scope="col">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -66,7 +66,7 @@
                                 <td class="fw-bold">{{ $booking->total_format }}</td>
                                 <td><span class="badge {{ $booking->status_css }}">{{ $booking->status_label }}</span></td>
                                 <td>
-                                    <a href="{{ route('admin.bookings.show', $booking) }}" class="btn btn-secondary btn-sm">Kelola</a>
+                                    <a href="{{ route('admin.bookings.show', $booking) }}" class="btn btn-secondary btn-sm">Manage</a>
                                 </td>
                             </tr>
                         @endforeach
