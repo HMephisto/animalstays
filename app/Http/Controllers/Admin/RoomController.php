@@ -37,7 +37,7 @@ class RoomController extends Controller
 
         return redirect()
             ->route('admin.rooms.index')
-            ->with('success', "Kamar {$room->nama} berhasil ditambahkan.");
+            ->with('success', "{$room->nama} room has been successfully added.");
     }
 
     public function edit(Room $room): View
@@ -61,7 +61,7 @@ class RoomController extends Controller
 
         return redirect()
             ->route('admin.rooms.index')
-            ->with('success', "Kamar {$room->nama} berhasil diperbarui.");
+            ->with('success', "{$room->nama} room has been successfully updated.");
     }
 
     public function destroy(Room $room): RedirectResponse
@@ -70,7 +70,7 @@ class RoomController extends Controller
         if ($room->bookings()->exists()) {
             return redirect()
                 ->route('admin.rooms.index')
-                ->with('error', "Kamar {$room->nama} tidak dapat dihapus karena sudah memiliki riwayat booking. Nonaktifkan kamar sebagai gantinya.");
+                ->with('error', "{$room->nama} room cannot be deleted because it has a booking history. Please deactivate the room instead.");
         }
 
         $this->hapusFoto($room);
@@ -78,7 +78,7 @@ class RoomController extends Controller
 
         return redirect()
             ->route('admin.rooms.index')
-            ->with('success', "Kamar {$room->nama} berhasil dihapus.");
+            ->with('success', "{$room->nama} room has been successfully deleted.");
     }
 
     private function hapusFoto(Room $room): void

@@ -13,7 +13,7 @@ class RoomRequest extends FormRequest
         return $this->user()?->isAdmin() ?? false;
     }
 
-    // Rapikan slug sebelum divalidasi; kosong = dibuat otomatis dari nama kamar
+    
     protected function prepareForValidation(): void
     {
         $this->merge([
@@ -41,39 +41,39 @@ class RoomRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'nama.required' => 'Nama kamar wajib diisi.',
-            'nama.max' => 'Nama kamar maksimal 100 karakter.',
-            'slug.required' => 'Slug wajib diisi.',
-            'slug.max' => 'Slug maksimal 120 karakter.',
-            'slug.unique' => 'Slug sudah dipakai kamar lain, gunakan slug yang berbeda.',
-            'deskripsi.max' => 'Deskripsi maksimal 2000 karakter.',
-            'harga_per_hari.required' => 'Harga per hari wajib diisi.',
-            'harga_per_hari.integer' => 'Harga per hari harus berupa angka bulat, tanpa titik atau koma.',
-            'harga_per_hari.min' => 'Harga per hari minimal Rp 1.',
-            'harga_per_hari.max' => 'Harga per hari terlalu besar.',
-            'kuota.required' => 'Kuota wajib diisi.',
-            'kuota.integer' => 'Kuota harus berupa angka bulat.',
-            'kuota.min' => 'Kuota minimal 1 unit.',
-            'kuota.max' => 'Kuota maksimal 1000 unit.',
-            'fasilitas.max' => 'Daftar fasilitas terlalu panjang (maksimal 2000 karakter).',
-            'foto.image' => 'File harus berupa gambar.',
-            'foto.mimes' => 'Foto harus berformat JPG, PNG, atau WEBP.',
-            'foto.max' => 'Ukuran foto maksimal 2 MB.',
-            'foto.uploaded' => 'Foto gagal diunggah. Pastikan ukurannya tidak lebih dari 2 MB.',
-            'string' => ':attribute tidak valid.',
+            'nama.required' => 'Room name is required.',
+            'nama.max' => 'Room name may not exceed 100 characters.',
+            'slug.required' => 'Slug is required.',
+            'slug.max' => 'Slug may not exceed 120 characters.',
+            'slug.unique' => 'Slug is already taken.',
+            'deskripsi.max' => 'Description may not exceed 2000 characters.',
+            'harga_per_hari.required' => 'Price per day is required.',
+            'harga_per_hari.integer' => 'Price per day must be a whole number, without dots or commas.',
+            'harga_per_hari.min' => 'Price per day must be at least Rp 1.',
+            'harga_per_hari.max' => 'Price per day is too high.',
+            'kuota.required' => 'Quota is required.',
+            'kuota.integer' => 'Quota must be a whole number.',
+            'kuota.min' => 'Min quota is 1 unit.',
+            'kuota.max' => 'Max quota is 1000 unit.',
+            'fasilitas.max' => 'Facilities may not exceed 2000 characters.',
+            'foto.image' => 'File must be an image.',
+            'foto.mimes' => 'Photo must be in JPG, PNG, or WEBP format.',
+            'foto.max' => 'Photo size must not exceed 2 MB.',
+            'foto.uploaded' => 'Photo failed to upload. Please ensure its size is not more than 2 MB.',
+            'string' => ':attribute is not valid.',
         ];
     }
 
     public function attributes(): array
     {
         return [
-            'nama' => 'Nama kamar',
+            'nama' => 'Room Name',
             'slug' => 'Slug',
-            'deskripsi' => 'Deskripsi',
-            'harga_per_hari' => 'Harga per hari',
-            'kuota' => 'Kuota',
-            'fasilitas' => 'Fasilitas',
-            'foto' => 'Foto',
+            'deskripsi' => 'Description',
+            'harga_per_hari' => 'Price per Day',
+            'kuota' => 'Quota',
+            'fasilitas' => 'Facilities',
+            'foto' => 'Photo',
         ];
     }
 
